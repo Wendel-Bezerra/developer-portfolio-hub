@@ -27,7 +27,6 @@ export function AboutSection() {
         </p>
       </Reveal>
 
-      {/* O que eu faço: os três serviços em destaque. */}
       <Reveal>
         <h3 className="mono mb-4 text-[13px] text-dim">{t("about.servicesTitle")}</h3>
       </Reveal>
@@ -35,8 +34,6 @@ export function AboutSection() {
         {SERVICES.map((key, i) => (
           <li key={key}>
             <Reveal delay={i * 70} className="h-full">
-              {/* No celular o número fica ao lado do título para o cartão ser
-                  compacto; a partir de sm ele volta para cima, em coluna. */}
               <div className="group h-full rounded-lg border border-border p-4 transition-[border-color,transform] duration-200 ease-out-strong hover:-translate-y-0.5 hover:border-primary/50 sm:p-5">
                 <div className="mb-1.5 flex items-baseline gap-3 sm:mb-2 sm:flex-col sm:gap-3">
                   <span className="mono text-xs text-dim">{String(i + 1).padStart(2, "0")}</span>
@@ -51,7 +48,6 @@ export function AboutSection() {
         ))}
       </ul>
 
-      {/* Fora do código: a parte pessoal, em tom descontraído. */}
       <Reveal>
         <h3 className="mono mb-4 text-[13px] text-dim">{t("about.personalTitle")}</h3>
         <div className="mb-16 flex flex-col gap-3 text-base leading-[1.8] text-body">
@@ -63,7 +59,6 @@ export function AboutSection() {
           <p>
             {t("about.personal.dogPre")}
             <span className="text-foreground">{t("about.personal.dogHl")}</span>
-            {/* Fim da frase e o cachorro juntos: ele nunca quebra sozinho de linha. */}
             <span className="whitespace-nowrap">
               {t("about.personal.dogPost")}
               <LuffyDog className="text-[1.6em]" />
@@ -77,7 +72,6 @@ export function AboutSection() {
         </div>
       </Reveal>
 
-      {/* Mini aba de currículo */}
       <Reveal>
         <h3 className="mono mb-4 text-[13px] text-dim">{t("about.resumeTitle")}</h3>
         <div className="mb-16">

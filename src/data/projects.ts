@@ -1,5 +1,3 @@
-/** Título e descrição vêm do i18n (projects.items.<key>); o resto é igual nos 3 idiomas. */
-/** "oss" é contribuição open source em projeto de terceiros; o link leva ao PR. */
 export type ProjectKind = "site" | "code" | "oss";
 
 export type Project = {

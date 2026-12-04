@@ -50,14 +50,12 @@ export function ContactSection() {
   const turnstileEnabled = String(import.meta.env.VITE_TURNSTILE_ENABLED ?? "true").toLowerCase() === "true";
   const turnstileSiteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY as string | undefined;
 
-  // Retorno dentro do próprio botão, além do toast: "enviado ✓" ou a esquiva.
   const [feedback, setFeedback] = useState<"sent" | "error" | null>(null);
   const feedbackTimeoutRef = useRef<number>();
   useEffect(() => () => window.clearTimeout(feedbackTimeoutRef.current), []);
 
   const flash = (kind: "sent" | "error") => {
     window.clearTimeout(feedbackTimeoutRef.current);
-    // Zera antes de aplicar para a esquiva repetir em erros seguidos.
     setFeedback(null);
     requestAnimationFrame(() => setFeedback(kind));
     feedbackTimeoutRef.current = window.setTimeout(() => setFeedback(null), 2000);

@@ -12,7 +12,6 @@
   <text x="80" y="486" font-family="'JetBrains Mono','Consolas',monospace" font-size="22" fill="#97ADB0">React · TypeScript · Node.js · Java · Spring Boot</text>
   <text x="80" y="548" font-family="'JetBrains Mono','Consolas',monospace" font-size="22" fill="#66777A">wendelcb.dev</text>
 
-  <!-- Lutador em guarda, o mesmo do hero -->
   <g transform="translate(880 92) scale(1.6)">
     <path d="M130 192 L150 242 L162 290" fill="none" stroke="#7FB2B9" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" />
     <path d="M156 294 H180" stroke="#7FB2B9" stroke-width="10" stroke-linecap="round" />

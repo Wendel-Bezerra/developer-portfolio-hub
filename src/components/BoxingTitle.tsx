@@ -7,15 +7,8 @@ import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
 type State = "idle" | "punching" | "done";
 
-/** Giro máximo do tronco ao acompanhar o cursor, em graus. */
 const LEAN_MAX = 4;
 
-/**
- * Título do hero com um boxeador ao lado. Rolar para baixo no topo da página
- * (ou clicar no lutador) dispara um jab no nome: as letras caem e a página
- * segue para `targetId`. Quando o nome sai da tela ele é remontado sem animação e
- * volta com uma entrada curta ao reaparecer.
- */
 export function BoxingTitle({
   name,
   targetId,
@@ -41,7 +34,6 @@ export function BoxingTitle({
   const goToTarget = () =>
     document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth", block: "start" });
 
-  // Estado inicial da entrada antes do primeiro paint, para não piscar o nome.
   useLayoutEffect(() => {
     if (reduced || enteredRef.current) return;
     const letters = titleRef.current?.querySelectorAll("[data-letter]");
@@ -66,10 +58,6 @@ export function BoxingTitle({
     const letters = Array.from(title.querySelectorAll<HTMLElement>("[data-letter]"));
     let punchTl: gsap.core.Timeline | null = null;
 
-    // Entrada do primeiro carregamento: o lutador entra no canto e o nome sobe
-    // em cascata. Só uma vez por carregamento.
-    // fromTo + marcação no fim: se o efeito for desmontado no meio, a próxima
-    // montagem refaz a entrada do zero em vez de deixar o nome escondido.
     if (!enteredRef.current) {
       gsap.fromTo(
         letters,
@@ -92,7 +80,6 @@ export function BoxingTitle({
       );
     }
 
-    // Gingado de base: o lutador nunca fica completamente parado.
     const bob = gsap.to(body, {
       y: -3,
       duration: 0.8,
@@ -101,8 +88,6 @@ export function BoxingTitle({
       repeat: -1,
     });
 
-    // O tronco acompanha o cursor (só com mouse, e só com o hero visível).
-    // quickTo dá a sensação de mola sem recriar tweens a cada movimento.
     const canTrack = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     const leanTo = gsap.quickTo(torso, "rotation", { duration: 0.5, ease: "power3.out" });
     const lookTo = gsap.quickTo(head, "x", { duration: 0.5, ease: "power3.out" });
@@ -113,7 +98,6 @@ export function BoxingTitle({
       const r = svg.getBoundingClientRect();
       const dx = (e.clientX - (r.left + r.width / 2)) / (window.innerWidth / 2);
       const lean = gsap.utils.clamp(-1, 1, dx);
-      // Rotação positiva inclina para trás; cursor à esquerda (no nome) = avança.
       leanTo(lean * LEAN_MAX);
       lookTo(lean * 2);
     };
@@ -122,18 +106,14 @@ export function BoxingTitle({
       if (stateRef.current !== "idle") return;
       stateRef.current = "punching";
       bob.pause();
-      // Se a entrada ainda estiver rodando, termina ela antes de medir.
       gsap.killTweensOf(letters);
       gsap.set(letters, { y: 0, opacity: 1 });
 
-      // Onde a luva vai estar com o braço esticado, sem avanço do corpo.
       const svgRect = svg.getBoundingClientRect();
       const scale = svgRect.width / FIGHTER_VIEWBOX_W;
       const tipX = svgRect.left + GLOVE_TIP.x * scale;
       const tipY = svgRect.top + GLOVE_TIP.y * scale;
 
-      // Alvo: a letra mais à direita da linha mais próxima da altura da luva.
-      // O cursor "_" fica de fora: ele pisca e o soco acertaria o vazio.
       const rects = letters.map((l) => l.getBoundingClientRect());
       const solid = rects.filter((_, i) => !("cursor" in letters[i].dataset));
       const lineDist = (r: DOMRect) => Math.abs(r.top + r.height / 2 - tipY);
@@ -156,24 +136,19 @@ export function BoxingTitle({
       const tl = gsap.timeline();
       punchTl = tl;
 
-      // Preparação curta: o braço recolhe, o corpo pesa para trás e o tronco
-      // volta ao centro (ele pode estar inclinado acompanhando o cursor).
       tl.to(body, { y: 0, x: 6, duration: 0.12, ease: "power2.out" }, 0)
         .to(torso, { rotation: 0, duration: 0.12, ease: "power2.out" }, 0)
         .to(head, { x: 0, duration: 0.12, ease: "power2.out" }, 0)
         .to(upper, { rotation: POSES.windUp.upper, duration: 0.12, ease: "power2.out" }, 0)
         .to(fore, { rotation: POSES.windUp.fore, duration: 0.12, ease: "power2.out" }, 0);
 
-      // O jab: rápido e seco. expo.out entrega a velocidade logo no início.
       tl.addLabel("jab", 0.13)
         .to(body, { x: lunge, rotation: -4, svgOrigin: "120 290", duration: 0.16, ease: "expo.out" }, "jab")
         .to(upper, { rotation: 0, duration: 0.14, ease: "expo.out" }, "jab")
         .to(fore, { rotation: 0, duration: 0.14, ease: "expo.out" }, "jab")
-        // Rastro de velocidade: estica atrás da luva e some logo depois.
         .fromTo(trail, { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 0.55, duration: 0.08, ease: "power2.out" }, "jab")
         .to(trail, { scaleX: 0.2, opacity: 0, duration: 0.14, ease: "power2.out" }, "jab+=0.08");
 
-      // Impacto ~60ms depois: o expo.out já cobriu quase toda a distância.
       tl.addLabel("hit", "jab+=0.06")
         .call(() => navigator.vibrate?.(12), [], "hit")
         .fromTo(
@@ -183,7 +158,6 @@ export function BoxingTitle({
           "hit",
         );
 
-      // As letras caem a partir do ponto de impacto, as mais próximas primeiro.
       const fallDistance = window.innerHeight;
       letters.forEach((letter, i) => {
         const r = rects[i];
@@ -203,7 +177,6 @@ export function BoxingTitle({
           },
           `hit+=${delay}`,
         )
-          // Queda é gravidade: aqui o ease-in é o movimento físico correto.
           .to(
             letter,
             {
@@ -217,7 +190,6 @@ export function BoxingTitle({
           .to(letter, { opacity: 0, duration: 0.25, ease: "linear" }, `hit+=${delay + 0.7}`);
       });
 
-      // Recolhe o braço enquanto as letras ainda caem.
       tl.to(body, { x: 0, rotation: 0, duration: 0.4, ease: "power2.inOut" }, "hit+=0.25")
         .to(upper, { rotation: POSES.guard.upper, duration: 0.4, ease: "power2.inOut" }, "hit+=0.25")
         .to(fore, { rotation: POSES.guard.fore, duration: 0.4, ease: "power2.inOut" }, "hit+=0.25")
@@ -233,8 +205,6 @@ export function BoxingTitle({
     };
     punchRef.current = punch;
 
-    // Rolar para baixo estando no topo vira o soco. Durante o soco o scroll
-    // fica travado para a queda das letras ser vista.
     const atTop = () => window.scrollY <= 4;
 
     const onWheel = (e: WheelEvent) => {
@@ -256,10 +226,6 @@ export function BoxingTitle({
       punch();
     };
 
-    // Rearma o lutador depois de um soco: remonta o nome (escondido) e volta
-    // ao estado inicial. As letras mais distantes podem ainda estar caindo, por
-    // isso a timeline inteira é morta; tirar só as quedas de dentro dela a faz
-    // re-renderizar e repetir o callback final, que marcaria "done" de novo.
     const rearm = () => {
       punchTl?.kill();
       punchTl = null;
@@ -271,7 +237,6 @@ export function BoxingTitle({
     const enterLetters = () =>
       gsap.to(letters, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out", stagger: 0.025 });
 
-    // Caso 1: o nome saiu da tela. Remonta escondido e entra quando voltar.
     const observer = new IntersectionObserver(
       ([entry]) => {
         heroVisible = entry.isIntersecting;
@@ -287,10 +252,6 @@ export function BoxingTitle({
     );
     observer.observe(title);
 
-    // Caso 2: a pessoa interrompeu a descida automática e voltou ao topo sem o
-    // nome ter saído da tela; o caso 1 nunca dispararia e o lutador ficaria
-    // travado. Exige ter se afastado do topo antes, senão o primeiro quadro da
-    // própria descida (ainda perto de 0) rearmaria na hora.
     let leftTop = false;
     const onScroll = () => {
       if (stateRef.current !== "done") {
@@ -326,11 +287,8 @@ export function BoxingTitle({
       gsap.set([body, torso, head], { x: 0, y: 0, rotation: 0 });
       stateRef.current = "idle";
     };
-    // goToTarget só depende de targetId.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [targetId, reduced, name]);
 
-  // Finta no hover (só com mouse): a luva da frente ameaça sair.
   const onPointerEnter = (e: React.PointerEvent) => {
     const fore = fighterRef.current?.fore;
     if (!fore || reduced || e.pointerType !== "mouse" || stateRef.current !== "idle") return;
@@ -354,7 +312,6 @@ export function BoxingTitle({
       >
         {words.map((word, w) => (
           <Fragment key={w}>
-            {/* O espaço fica fora do inline-block, senão ele colapsa. */}
             {w > 0 ? " " : null}
             <span aria-hidden className="inline-block whitespace-nowrap">
               {Array.from(word).map((char, c) => (
@@ -385,13 +342,11 @@ export function BoxingTitle({
         >
           <Fighter ref={fighterRef} className="w-[104px] sm:w-[130px] md:w-[180px]" />
         </button>
-        {/* Absoluta para a legenda não alargar a coluna e afastar o lutador. */}
         <span className="mono absolute left-1/2 top-full mt-2 hidden -translate-x-1/2 whitespace-nowrap text-[11px] uppercase tracking-[0.14em] text-dim md:block">
           ↓ {hint}
         </span>
       </div>
 
-      {/* Estrela de impacto no ponto do soco */}
       <svg
         ref={burstRef}
         viewBox="-30 -30 60 60"

@@ -1,10 +1,5 @@
 import { cn } from "@/lib/utils";
 
-/**
- * Símbolo da marca: o "W" como zigue-zague de código, fechado pelo cursor
- * de terminal em vermelho. Inline (e não <img>) para o "W" herdar a cor do
- * contexto; o cursor fica sempre vermelho, como o do nome no hero.
- */
 export function LogoMark({ className }: { className?: string }) {
   return (
     <svg

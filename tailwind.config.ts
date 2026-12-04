@@ -5,8 +5,6 @@ export default {
   darkMode: ["class"],
   content: ["./pages/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
   prefix: "",
-  // `hover:` só vale em dispositivos com hover de verdade; no toque ele
-  // ficava "grudado" depois do tap.
   future: {
     hoverOnlyWhenSupported: true,
   },
@@ -92,12 +90,10 @@ export default {
           "0%": { opacity: "0" },
           "100%": { opacity: "1" },
         },
-        // Troca de rótulo: o blur funde o texto novo com o antigo.
         "label-in": {
           "0%": { opacity: "0", filter: "blur(2px)" },
           "100%": { opacity: "1", filter: "blur(0)" },
         },
-        // "Esquiva" do botão quando o envio falha.
         dodge: {
           "0%, 100%": { transform: "translateX(0)" },
           "20%": { transform: "translateX(-4px)" },
@@ -105,7 +101,6 @@ export default {
           "60%": { transform: "translateX(-3px)" },
           "80%": { transform: "translateX(2px)" },
         },
-        // Pulso do marcador quando a seção ativa muda.
         "marker-pulse": {
           "0%, 100%": { transform: "scale(1)" },
           "40%": { transform: "scale(1.6)" },

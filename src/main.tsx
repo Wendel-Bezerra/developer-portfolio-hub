@@ -4,7 +4,6 @@ import "./index.css";
 
 createRoot(document.getElementById("root")!).render(<App />);
 
-// Adia downloads de fontes para tirar do caminho crítico de renderização.
 const loadDeferredFonts = () => {
   void import("@fontsource-variable/space-grotesk");
 
@@ -20,6 +19,5 @@ const loadDeferredFonts = () => {
 };
 
 if (typeof window !== "undefined") {
-  // rAF tende a acontecer após o primeiro paint.
   window.requestAnimationFrame(loadDeferredFonts);
 }

@@ -7,11 +7,6 @@ export const PROFILE = {
   resume: "/curriculo.pdf",
 } as const;
 
-/**
- * Experiência para a mini aba de currículo do Sobre, mais recente primeiro.
- * Cargos vêm do i18n (about.jobs.<key>); datas em "AAAA-MM", `end: null` = atual.
- * Cargos da mesma empresa ficam agrupados para a promoção aparecer como trajetória.
- */
 export const EXPERIENCE = [
   {
     company: "GP Consultoria e Engenharia",
@@ -26,7 +21,6 @@ export const EXPERIENCE = [
   },
 ] as const;
 
-/** Rótulos i18n em about.stack.*; a lista de tecnologias é a mesma nos 3 idiomas. */
 export const STACK = [
   { key: "backend", items: "Java · Spring Boot · Node.js · Express · Python · GraphQL" },
   { key: "frontend", items: "React · TypeScript · Next.js · TailwindCSS · HTML5 · CSS3 · JavaScript" },

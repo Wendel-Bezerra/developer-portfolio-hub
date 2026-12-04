@@ -26,12 +26,6 @@ const App = () => (
               <ScrollToHash />
               <Suspense fallback={null}>
                 <Routes>
-                  {/*
-                    A home concentra todo o conteúdo em seções ancoradas; as rotas
-                    antigas (/sobre, /en/projects, …) continuam válidas e passam a
-                    redirecionar para a âncora correspondente, preservando links
-                    externos já publicados.
-                  */}
                   {LANGS.flatMap((lang) =>
                     (Object.entries(ROUTES[lang]) as [RouteKey, string][]).map(([key, path]) =>
                       key === "home" ? (
@@ -47,7 +41,6 @@ const App = () => (
                       ),
                     ),
                   )}
-                  {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                   <Route path="*" element={<NotFound />} />
                 </Routes>
               </Suspense>

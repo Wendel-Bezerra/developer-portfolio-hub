@@ -7,11 +7,6 @@ import { useInView } from "@/hooks/useInView";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { cn } from "@/lib/utils";
 
-// Mini bonecos que substituem o cursor "_" nos títulos das seções. Ficam
-// alinhados à linha de base do título e medem ~1em, então acompanham o
-// tamanho da fonte. São decorativos: aria-hidden.
-
-/** Sobre: o lutador do hero solta um jab quando o título aparece e no hover. */
 export function TitleFighter({ className }: { className?: string }) {
   const [ref, inView] = useInView<HTMLSpanElement>();
   const fighterRef = useRef<FighterHandle>(null);
@@ -37,11 +32,9 @@ export function TitleFighter({ className }: { className?: string }) {
   };
 
   useEffect(() => {
-    // Pequena espera para o jab acontecer depois do fade de entrada do título.
     if (!inView) return;
     const id = window.setTimeout(jab, 350);
     return () => window.clearTimeout(id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [inView]);
 
   return (
@@ -56,13 +49,7 @@ export function TitleFighter({ className }: { className?: string }) {
   );
 }
 
-/**
- * Projetos: o Luffy, cachorro do Wendel. Vira-lata preto e caramelo com as
- * "sobrancelhas" caramelo, orelhas em pé de ponta dobrada e peito claro.
- * De tempos em tempos inclina a cabeça, curioso.
- */
 export function LuffyDog({ className }: { className?: string }) {
-  // Preto puro some no fundo do site: o pelo preto é um grafite com borda clara.
   const BLACK = "#2B2E33";
   const RIM = "#4A4F57";
   const TAN = "#C98A4B";
@@ -73,61 +60,49 @@ export function LuffyDog({ className }: { className?: string }) {
   return (
     <span aria-hidden className={cn("ml-[0.12em] inline-block h-[1em] w-[1em] align-[-0.14em]", className)}>
       <svg viewBox="0 0 64 64" className="dog-tilt h-full w-full overflow-visible">
-        {/* Peito claro aparecendo sob a cabeça */}
         <ellipse cx={32} cy={52} rx={10} ry={8} fill={CREAM} />
-        {/* Orelhas em pé com a ponta dobrada para a frente */}
         <g stroke={RIM} strokeWidth={1.2} strokeLinejoin="round">
           <path d="M19 25 L11 6 Q15 4 19 7 L28 17 Z" fill={BLACK} />
           <path d="M45 25 L53 6 Q49 4 45 7 L36 17 Z" fill={BLACK} />
         </g>
         <path d="M11 6 Q15 4 19 7 L15 11 Z" fill={RIM} />
         <path d="M53 6 Q49 4 45 7 L49 11 Z" fill={RIM} />
-        {/* Cabeça */}
         <ellipse cx={32} cy={32} rx={17} ry={16} fill={BLACK} stroke={RIM} strokeWidth={1.2} />
-        {/* Bochechas e focinho caramelo */}
         <ellipse cx={22} cy={39} rx={6} ry={5} fill={TAN} />
         <ellipse cx={42} cy={39} rx={6} ry={5} fill={TAN} />
         <ellipse cx={32} cy={43} rx={10} ry={7} fill={TAN} />
-        {/* Faixa preta descendo da testa até o nariz */}
         <path d="M28 22 Q32 20 36 22 L35 40 Q32 42 29 40 Z" fill={BLACK} />
-        {/* Sobrancelhas caramelo */}
         <ellipse cx={24} cy={23} rx={3.2} ry={2.2} fill={TAN} />
         <ellipse cx={40} cy={23} rx={3.2} ry={2.2} fill={TAN} />
-        {/* Olhos */}
         <circle cx={24.5} cy={29} r={3} fill={INK} />
         <circle cx={39.5} cy={29} r={3} fill={INK} />
         <circle cx={25.6} cy={27.9} r={0.9} fill="#FFFFFF" />
         <circle cx={40.6} cy={27.9} r={0.9} fill="#FFFFFF" />
-        {/* Nariz */}
         <ellipse cx={32} cy={40} rx={4.4} ry={3.2} fill={INK} />
         <ellipse cx={30.8} cy={39} rx={1.2} ry={0.7} fill="#5A5F66" />
-        {/* Sorriso de boca fechada */}
         <path d="M32 43 V45.5 M27 46 Q32 50 37 46" fill="none" stroke={TAN_DARK} strokeWidth={1.4} strokeLinecap="round" />
       </svg>
     </span>
   );
 }
 
-// Pixel art do Wendel, 18×27. Cada caractere é um pixel; "." é transparente.
 const ME_PALETTE: Record<string, string> = {
-  H: "#1F1612", // cabelo liso
-  h: "#3A281E", // mechas (reflexo)
-  S: "#D09A74", // pele
-  s: "#B07B58", // sombra da pele
-  d: "#8E5E42", // sombra funda (nariz, orelhas)
-  G: "#2E3338", // armação dos óculos
-  L: "#E1BFA2", // lente sobre a pele
-  m: "#5A4030", // bigode fino
-  M: "#B0595A", // lábios
-  W: "#F7F4EE", // dentes
-  J: "#1D2747", // jaqueta azul-marinho
-  j: "#141B33", // sombra da jaqueta
-  C: "#2B3964", // gola alta
-  B: "#0B1022", // botão
+  H: "#1F1612",
+  h: "#3A281E",
+  S: "#D09A74",
+  s: "#B07B58",
+  d: "#8E5E42",
+  G: "#2E3338",
+  L: "#E1BFA2",
+  m: "#5A4030",
+  M: "#B0595A",
+  W: "#F7F4EE",
+  J: "#1D2747",
+  j: "#141B33",
+  C: "#2B3964",
+  B: "#0B1022",
 };
 
-// Cabelo liso com volume no topo: as mechas ("h") correm na diagonal. Rosto
-// oval natural, sem contorno marcando o maxilar; bigode fino com o meio aberto.
 const ME_ROWS = [
   ".....HHHHHHH......",
   "...HHHHHHHHHHH....",
@@ -158,13 +133,11 @@ const ME_ROWS = [
   "JJJJJjJJJJJJjJJJJJ",
 ];
 
-// Olhos castanhos por cima das lentes; somem por um instante para piscar.
 const ME_EYES: [number, number][] = [
   [5, 12],
   [12, 12],
 ];
 
-/** Contato: o Wendel em pixel art, piscando de vez em quando. */
 export function PixelMe({ className }: { className?: string }) {
   return (
     <span aria-hidden className={cn("ml-[0.14em] inline-block h-[1.05em] w-[0.7em] align-[-0.12em]", className)}>

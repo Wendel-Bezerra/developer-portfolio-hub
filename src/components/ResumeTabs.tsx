@@ -9,7 +9,6 @@ const LOCALES: Record<Lang, string> = { pt: "pt-BR", en: "en-US", es: "es-ES" };
 const TABS = ["experience", "education"] as const;
 type Tab = (typeof TABS)[number];
 
-/** "2026-05" → "mai. 2026" / "May 2026", no idioma atual. */
 function formatMonth(value: string, lang: Lang) {
   const [year, month] = value.split("-").map(Number);
   return new Intl.DateTimeFormat(LOCALES[lang], { month: "short", year: "numeric" }).format(
@@ -17,16 +16,11 @@ function formatMonth(value: string, lang: Lang) {
   );
 }
 
-/**
- * Mini aba de currículo: Experiência | Formação. A troca de aba é instantânea
- * (é uma ação repetida); só o indicador desliza, para mostrar de onde veio.
- */
 export function ResumeTabs() {
   const { lang, t } = useI18n();
   const [tab, setTab] = useState<Tab>("experience");
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
-  // Setas esquerda/direita trocam de aba, como no padrão WAI-ARIA de tabs.
   const onKeyDown = (e: KeyboardEvent) => {
     if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
     const next = (TABS.indexOf(tab) + (e.key === "ArrowRight" ? 1 : -1) + TABS.length) % TABS.length;
@@ -60,7 +54,6 @@ export function ResumeTabs() {
             {t(`about.tabs.${key}`)}
           </button>
         ))}
-        {/* Indicador da aba ativa: desliza com transform. */}
         <span
           aria-hidden
           className="absolute -bottom-px left-0 h-px w-32 bg-primary transition-transform duration-200 ease-out-strong"
@@ -73,7 +66,6 @@ export function ResumeTabs() {
           {EXPERIENCE.map((job) => (
             <li key={job.company}>
               <p className="mb-3 text-lg font-medium tracking-[-0.01em] text-foreground">{job.company}</p>
-              {/* Trilha de cargos: na mesma empresa, a promoção aparece como subida. */}
               <ol className="flex flex-col gap-4 border-l border-border pl-5">
                 {job.roles.map((role) => (
                   <li key={role.key} className="relative">

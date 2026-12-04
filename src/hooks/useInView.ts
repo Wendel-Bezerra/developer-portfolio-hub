@@ -3,17 +3,10 @@ import { useEffect, useRef, useState, type RefObject } from "react";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
 type Options = {
-  /** Fração do elemento visível para disparar. */
   threshold?: number;
-  /** Antecipa/atrasa o disparo em relação à viewport. */
   rootMargin?: string;
 };
 
-/**
- * Dispara uma única vez quando o elemento entra na viewport e desconecta.
- * Sob prefers-reduced-motion devolve `true` de saída — o conteúdo nunca pode
- * depender da animação para ficar visível.
- */
 export function useInView<T extends Element>(
   options: Options = {},
 ): [RefObject<T>, boolean] {

@@ -7,25 +7,14 @@ import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { useScrollProgress } from "@/hooks/useScrollProgress";
 import { cn } from "@/lib/utils";
 
-/** Pose do mascote em cada round (índice da seção ativa). */
 const ROUND_POSES = ["guard", "jab", "victory"] as const;
 
 export type ProgressSection = {
-  /** id da <section> correspondente no documento. */
   id: string;
-  /** Numeração exibida ao lado do marcador (01, 02, 03). */
   index: string;
   label: string;
 };
 
-/**
- * Traço vertical que se desenha conforme o scroll, funcionando como um minimapa
- * do documento: cada marcador fica na fração em que a seção correspondente
- * atinge o centro da viewport — o mesmo critério do useActiveSection, então o
- * traço alcança o marcador exatamente quando a seção vira a ativa.
- *
- * Decorativo: aria-hidden e ausente sob prefers-reduced-motion.
- */
 export function ScrollProgressLine({
   sections,
   activeId,
@@ -42,7 +31,6 @@ export function ScrollProgressLine({
   const [railHeight, setRailHeight] = useState(0);
   const [offsets, setOffsets] = useState<number[]>([]);
 
-  // Só aparece depois que o usuário começa a rolar; na tela inicial fica oculto.
   const [scrolled, setScrolled] = useState(() => window.scrollY > 24);
 
   useEffect(() => {
@@ -69,7 +57,6 @@ export function ScrollProgressLine({
       ids.map((id) => {
         const el = document.getElementById(id);
         if (!el || scrollable <= 0) return 0;
-        // Ponto de scroll em que o centro da seção encosta no centro da tela.
         const center = el.offsetTop + el.offsetHeight / 2 - window.innerHeight / 2;
         return Math.min(1, Math.max(0, center / scrollable));
       }),
@@ -91,8 +78,6 @@ export function ScrollProgressLine({
     };
   }, [measure, reducedMotion]);
 
-  // Escrita direta no style: o traço e o mascote acompanham o scroll sem
-  // re-render do React.
   useScrollProgress((progress) => {
     const line = progressRef.current;
     if (line) line.style.strokeDashoffset = String(railHeightRef.current * (1 - progress));
@@ -100,9 +85,6 @@ export function ScrollProgressLine({
     if (mascot) mascot.style.transform = `translate3d(0, ${railHeightRef.current * progress}px, 0)`;
   });
 
-  // A cada round o mascote muda de pose: guarda no Sobre, jab nos Projetos e
-  // vitória no Contato. Pose muda só na troca de seção, então é rara e pode
-  // ter um pouco de charme.
   const round = sections.findIndex((section) => section.id === activeId);
   useEffect(() => {
     const fighter = fighterRef.current;
@@ -114,7 +96,6 @@ export function ScrollProgressLine({
 
     const tl = gsap.timeline();
 
-    // Fora do R3 o braço de trás volta à guarda e o cinturão some.
     if (!champion) {
       tl.set(rearRaised, { opacity: 0 }, 0)
         .set(rearGuard, { opacity: 1 }, 0)
@@ -122,8 +103,6 @@ export function ScrollProgressLine({
     }
 
     if (champion) {
-      // Campeão: os dois braços sobem em "V", o cinturão aparece e ele
-      // comemora com três pulinhos.
       tl.set(rearGuard, { opacity: 0 }, 0)
         .fromTo(rearRaised, { opacity: 1, rotation: -70 }, { rotation: 0, duration: 0.3, ease: "back.out(1.6)" }, 0)
         .to([upper, fore], {
@@ -183,9 +162,6 @@ export function ScrollProgressLine({
         />
       </svg>
 
-      {/* Mascote: o lutador do hero em miniatura, de pé na ponta do traço,
-          virado para o conteúdo. O translate vem do callback de scroll. */}
-      {/* O trilho fica a 64px da borda para caber o lutador de 40px à direita. */}
       <div ref={mascotRef} className="absolute left-[6px] top-0 will-change-transform">
         <div className="-translate-y-full">
           <Fighter ref={fighterRef} className="w-[40px]" />
@@ -207,14 +183,11 @@ export function ScrollProgressLine({
                 isActive ? "text-primary" : "text-dim",
               )}
             >
-              {/* Seções como rounds de uma luta: R1 · Sobre. */}
               R{Number(section.index)} · {section.label}
             </span>
             <span
               className={cn(
                 "block h-[5px] w-[5px] rounded-full transition-colors duration-250",
-                // A classe entra só quando a seção vira ativa, então o pulso
-                // roda uma vez a cada troca de round.
                 isActive ? "animate-marker-pulse bg-primary" : "bg-border",
               )}
             />

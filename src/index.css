@@ -4,9 +4,8 @@
 
 @layer base {
   :root {
-    /* Paleta v4 — Raven Black, Powder Blue e Poppy Red (tema boxe) */
-    --background: 180 5% 5%; /* #0C0D0D — raven black, mais fundo */
-    --foreground: 187 30% 95%; /* #EFF5F6 */
+    --background: 180 5% 5%;
+    --foreground: 187 30% 95%;
 
     --card: 186 6% 8%;
     --card-foreground: 187 30% 95%;
@@ -14,8 +13,7 @@
     --popover: 186 6% 8%;
     --popover-foreground: 187 30% 95%;
 
-    /* Powder blue é a cor de marca: destaques de texto e foco. */
-    --primary: 187 52% 80%; /* #B0E0E6 — powder blue */
+    --primary: 187 52% 80%;
     --primary-foreground: 180 5% 5%;
 
     --secondary: 186 7% 11%;
@@ -36,14 +34,11 @@
 
     --radius: 0.5rem;
 
-    /* Tons de apoio */
-    --body: 187 22% 78%; /* texto corrido, levemente azulado */
-    --dim: 187 8% 44%; /* numeração, legendas */
+    --body: 187 22% 78%;
+    --dim: 187 8% 44%;
 
-    /* Vermelho de uso pontual: luvas, impacto do jab e cursor do nome. */
-    --poppy: 358 71% 53%; /* #DC343B — poppy red */
+    --poppy: 358 71% 53%;
 
-    /* Curvas fortes: as nativas do CSS não têm "punch". */
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   }
@@ -56,14 +51,10 @@
 
   html {
     scroll-behavior: smooth;
-    /* Sem o flash cinza do toque no mobile; cada controle tem o próprio :active. */
     -webkit-tap-highlight-color: transparent;
-    /* Sem inflar a fonte ao girar o celular. */
     -webkit-text-size-adjust: 100%;
   }
 
-  /* Controles: toque responde na hora (sem a espera do duplo toque) e segurar
-     o dedo não seleciona o rótulo. Texto de conteúdo continua selecionável. */
   button,
   a,
   [role="button"],
@@ -95,7 +86,6 @@
     @apply font-mono;
   }
 
-  /* Cursor de terminal piscando — assinatura da marca. */
   .cursor::after {
     content: '_';
     color: hsl(var(--primary));
@@ -103,7 +93,6 @@
     animation: blink 1.2s step-end infinite;
   }
 
-  /* Link com sublinhado discreto que acende no hover. */
   .link-line {
     @apply border-b border-border pb-0.5 transition-colors duration-250;
   }
@@ -112,9 +101,6 @@
     @apply border-primary text-primary;
   }
 
-  /* Linha de lista (projetos): o conteúdo desliza para a direita no hover.
-     Move os filhos com transform (e não padding na linha) para não recalcular
-     layout e para a borda inferior continuar parada. */
   .row-slide {
     transition: color 200ms var(--ease-out);
   }
@@ -148,15 +134,11 @@
   }
 }
 
-/* ---- Mini bonecos dos títulos (src/components/SectionMascots.tsx) ---- */
-
-/* Cachorro: inclina a cabeça, curioso, e volta. */
 @keyframes dog-tilt {
   0%, 12%, 100% { transform: rotate(0deg); }
   4%, 9% { transform: rotate(-12deg); }
 }
 
-/* Pixel art: pisca de vez em quando. */
 @keyframes pixel-blink {
   0%, 92% { opacity: 1; }
   93%, 96% { opacity: 0; }
