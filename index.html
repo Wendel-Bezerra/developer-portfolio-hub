@@ -11,6 +11,94 @@
     <meta name="theme-color" content="#000000" />
     <meta name="color-scheme" content="light" />
     <link rel="preload" as="image" href="/src/assets/manga/hero.jpg" fetchpriority="high" />
+    <style>
+      #preloader {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background: #000;
+        color: #fff;
+        padding: 0 1.5rem;
+        transition: transform 850ms cubic-bezier(0.77, 0, 0.175, 1);
+      }
+      #preloader .pre-meta {
+        position: absolute;
+        inset: 0 0 auto 0;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 1rem;
+        height: 4rem;
+        padding: 0 1.5rem;
+        font: 400 11px/1.4 "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, Consolas, monospace;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      #preloader .pre-meta svg {
+        display: block;
+        width: 26px;
+        height: 26px;
+      }
+      #preloader .pre-meta span:last-child {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      #preloader .pre-word {
+        position: relative;
+        font: 500 100px/0.9 Athelas, "Crimson Pro Variable", "Crimson Pro", Georgia, serif;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+        opacity: 0;
+      }
+      #preloader .pre-word.is-ready {
+        opacity: 1;
+      }
+      #preloader .pre-word > span {
+        display: inline-block;
+        padding: 0.08em 0 0.16em;
+      }
+      #preloader .pre-word > span:first-child {
+        visibility: hidden;
+      }
+      #preloader .pre-word > span + span {
+        position: absolute;
+        left: 0;
+        top: 0;
+        will-change: clip-path;
+      }
+      #preloader.is-done {
+        transform: translate3d(0, -100%, 0);
+        pointer-events: none;
+      }
+      html.is-loading #home * {
+        animation-play-state: paused !important;
+      }
+      @media (min-width: 768px) {
+        #preloader,
+        #preloader .pre-meta {
+          padding-left: 3.5rem;
+          padding-right: 3.5rem;
+        }
+      }
+      @media (max-width: 520px) {
+        #preloader .pre-meta .pre-place {
+          display: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #preloader {
+          transition: opacity 300ms ease-out;
+        }
+        #preloader.is-done {
+          transform: none;
+          opacity: 0;
+        }
+      }
+    </style>
+    <noscript><style>#preloader { display: none; }</style></noscript>
     <title>Wendel Campos Bezerra | Desenvolvedor Full Stack</title>
     <meta name="description" content="Wendel Campos Bezerra - Desenvolvedor Full Stack especializado em Java, Node.js, React e Python. Confira meus projetos e entre em contato." />
     <meta name="author" content="Wendel Campos Bezerra" />
@@ -98,6 +186,110 @@
   </head>
 
   <body>
+    <div id="preloader" aria-hidden="true">
+      <div class="pre-meta">
+        <svg viewBox="0 0 512 512" fill="none">
+          <path d="M92 176 L154 336 L216 176 L278 336 L340 176" stroke="currentColor" stroke-width="46" />
+          <rect x="368" y="306" width="56" height="30" fill="currentColor" />
+        </svg>
+        <span class="pre-place">Full Stack Developer · BR · GMT-3</span>
+        <span><span id="pre-label">Carregando</span> <span id="pre-count">0</span>%</span>
+      </div>
+      <div class="pre-word" id="pre-word"><span>Wendel Bezerra</span></div>
+    </div>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var el = document.getElementById("preloader");
+        var word = document.getElementById("pre-word");
+        var count = document.getElementById("pre-count");
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var BANDS = 7;
+        var DELAYS = [0.1, 0.34, 0, 0.42, 0.18, 0.5, 0.26];
+        var DRAW_MS = 1500;
+        var bands = [];
+        var startedAt = 0;
+        var ready = false;
+        var finished = false;
+        var p = location.pathname;
+        if (p === "/en" || p.indexOf("/en/") === 0) document.getElementById("pre-label").textContent = "Loading";
+        if (p === "/es" || p.indexOf("/es/") === 0) document.getElementById("pre-label").textContent = "Cargando";
+
+        root.classList.add("is-loading");
+
+        for (var i = 0; i < BANDS; i++) {
+          var band = word.firstElementChild.cloneNode(true);
+          word.appendChild(band);
+          bands.push(band);
+        }
+
+        function fit() {
+          word.style.fontSize = "100px";
+          var width = word.firstElementChild.getBoundingClientRect().width;
+          if (width > 0) word.style.fontSize = Math.floor((word.clientWidth / width) * 100) + "px";
+        }
+
+        function paint(progress) {
+          for (var i = 0; i < BANDS; i++) {
+            var local = Math.min(1, Math.max(0, (progress - DELAYS[i] * 0.6) / (1 - 0.3)));
+            var eased = 1 - Math.pow(1 - local, 3);
+            var top = (i * 100) / BANDS;
+            var bottom = 100 - ((i + 1) * 100) / BANDS;
+            bands[i].style.clipPath =
+              "inset(calc(" + top + "% - 0.5px) " + (1 - eased) * 100 + "% calc(" + bottom + "% - 0.5px) 0)";
+          }
+          count.textContent = Math.round(progress * 100);
+        }
+
+        function finish() {
+          if (finished) return;
+          finished = true;
+          paint(1);
+          setTimeout(
+            function () {
+              el.classList.add("is-done");
+              setTimeout(function () {
+                root.classList.remove("is-loading");
+              }, reduced ? 0 : 380);
+              setTimeout(function () {
+                el.remove();
+                window.removeEventListener("resize", fit);
+              }, 1000);
+            },
+            reduced ? 150 : 260
+          );
+        }
+
+        function tick(now) {
+          if (finished) return;
+          var progress = Math.min(1, (now - startedAt) / DRAW_MS);
+          if (!ready) progress = Math.min(progress, 0.9);
+          paint(progress);
+          if (progress >= 1) finish();
+          else requestAnimationFrame(tick);
+        }
+
+        function start() {
+          if (startedAt) return;
+          startedAt = performance.now();
+          fit();
+          word.classList.add("is-ready");
+          window.addEventListener("resize", fit);
+          if (reduced) paint(1);
+          else requestAnimationFrame(tick);
+        }
+
+        paint(0);
+        window.__preloaderFont = start;
+        window.__preloaderDone = function () {
+          ready = true;
+          start();
+          if (reduced) finish();
+        };
+        setTimeout(start, 1200);
+        setTimeout(finish, 6000);
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
