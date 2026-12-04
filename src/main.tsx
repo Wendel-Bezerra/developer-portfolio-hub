@@ -5,6 +5,7 @@ import "./index.css";
 createRoot(document.getElementById("root")!).render(<App />);
 
 const loadDeferredFonts = () => {
+  void import("@fontsource-variable/crimson-pro");
   void import("@fontsource-variable/space-grotesk");
 
   const loadSecondary = () => {

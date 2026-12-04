@@ -32,7 +32,7 @@ export function ResumeTabs() {
 
   return (
     <div>
-      <div role="tablist" aria-label={t("about.resumeTitle")} onKeyDown={onKeyDown} className="relative mb-6 inline-flex border-b border-border">
+      <div role="tablist" aria-label={t("about.resumeTitle")} onKeyDown={onKeyDown} className="relative mb-6 inline-flex border-b border-foreground">
         {TABS.map((key, i) => (
           <button
             key={key}
@@ -47,8 +47,8 @@ export function ResumeTabs() {
             tabIndex={tab === key ? 0 : -1}
             onClick={() => setTab(key)}
             className={cn(
-              "mono w-32 pb-2.5 text-left text-[13px] transition-colors duration-150 focus-visible:outline-none focus-visible:text-primary",
-              tab === key ? "text-primary" : "text-muted-foreground hover:text-foreground",
+              "mono min-h-11 w-32 pb-2.5 text-left text-[13px] uppercase tracking-[0.12em] transition-colors duration-150",
+              tab === key ? "font-semibold text-foreground" : "text-dim hover:text-foreground",
             )}
           >
             {t(`about.tabs.${key}`)}
@@ -56,7 +56,7 @@ export function ResumeTabs() {
         ))}
         <span
           aria-hidden
-          className="absolute -bottom-px left-0 h-px w-32 bg-primary transition-transform duration-200 ease-out-strong"
+          className="absolute -bottom-px left-0 h-[3px] w-32 bg-foreground transition-transform duration-200 ease-out-strong motion-reduce:transition-none"
           style={{ transform: `translateX(${active * 100}%)` }}
         />
       </div>
@@ -65,21 +65,21 @@ export function ResumeTabs() {
         <ol id="resume-panel-experience" role="tabpanel" aria-labelledby="resume-tab-experience" className="flex flex-col gap-8">
           {EXPERIENCE.map((job) => (
             <li key={job.company}>
-              <p className="mb-3 text-lg font-medium tracking-[-0.01em] text-foreground">{job.company}</p>
+              <p className="mb-3 font-display text-2xl font-medium tracking-[-0.01em] text-foreground">{job.company}</p>
               <ol className="flex flex-col gap-4 border-l border-border pl-5">
                 {job.roles.map((role) => (
                   <li key={role.key} className="relative">
                     <span
                       aria-hidden
                       className={cn(
-                        "absolute -left-[23px] top-[7px] h-[5px] w-[5px] rounded-full",
-                        role.end === null ? "bg-primary" : "bg-border",
+                        "absolute -left-[24px] top-[9px] h-[7px] w-[7px] rounded-full border border-foreground",
+                        role.end === null ? "bg-foreground" : "bg-background",
                       )}
                     />
-                    <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[15px] text-body">
+                    <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-base text-body">
                       {t(`about.jobs.${role.key}`)}
                       {role.promoted && (
-                        <span className="mono text-[11px] uppercase tracking-[0.12em] text-primary">
+                        <span className="mono text-[11px] font-semibold uppercase tracking-[0.12em] text-foreground">
                           ↑ {t("about.promoted")}
                         </span>
                       )}
@@ -96,12 +96,12 @@ export function ResumeTabs() {
       ) : (
         <div id="resume-panel-education" role="tabpanel" aria-labelledby="resume-tab-education" className="flex flex-col gap-6">
           <div>
-            <p className="mb-1 text-lg font-medium tracking-[-0.01em] text-foreground">{t("about.education.degree")}</p>
-            <p className="text-[15px] text-body">{t("about.education.school")}</p>
+            <p className="mb-1 font-display text-2xl font-medium tracking-[-0.01em] text-foreground">{t("about.education.degree")}</p>
+            <p className="text-base text-body">{t("about.education.school")}</p>
             <p className="mono mt-1 text-xs text-dim">{t("about.education.status")}</p>
           </div>
           <div>
-            <p className="mb-1 text-[15px] text-body">{t("about.education.certTitle")}</p>
+            <p className="mb-1 text-base text-body">{t("about.education.certTitle")}</p>
             <p className="mono text-xs text-dim">{t("about.education.certMeta")}</p>
           </div>
         </div>
@@ -111,7 +111,7 @@ export function ResumeTabs() {
         href={PROFILE.resume}
         target="_blank"
         rel="noopener noreferrer"
-        className="link-line mono mt-8 inline-block text-[13px] text-muted-foreground"
+        className="link-line mono mt-6 inline-flex min-h-11 items-center text-[13px]"
       >
         {t("about.fullResume")} ↗
       </a>

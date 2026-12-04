@@ -1,64 +1,63 @@
+import type { ReactNode } from "react";
+
 import { CopyButton } from "@/components/CopyButton";
 import { ResumeTabs } from "@/components/ResumeTabs";
 import { Reveal } from "@/components/Reveal";
-import { LuffyDog, TitleFighter } from "@/components/SectionMascots";
+import { LuffyDog } from "@/components/SectionMascots";
 import { PROFILE, STACK } from "@/data/profile";
 import { useI18n } from "@/i18n/I18nProvider";
 
 const SERVICES = ["sites", "chatbots", "rag"] as const;
 
+const EXTERNAL_LINK = "link-line mono inline-flex min-h-11 items-center text-[13px]";
+
+function Row({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <Reveal>
+      <div className="grid gap-4 border-t border-foreground py-10 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-12">
+        <h3 className="mono text-[13px] uppercase tracking-[0.12em] text-dim">{label}</h3>
+        <div className="min-w-0">{children}</div>
+      </div>
+    </Reveal>
+  );
+}
+
 export function AboutSection() {
   const { t } = useI18n();
 
   return (
-    <div className="max-w-3xl px-6 md:px-14">
+    <>
       <Reveal>
-        <h2 className="mb-8 font-display text-4xl font-semibold tracking-[-0.03em] md:text-[52px]">
-          {t("about.title")}
-          <TitleFighter />
-        </h2>
-      </Reveal>
-
-      <Reveal delay={80}>
-        <p className="mb-14 text-base leading-[1.8] text-body">
+        <p className="mb-14 max-w-4xl font-display text-[1.75rem] leading-[1.3] tracking-[-0.01em] md:mb-20 md:text-[2.75rem] md:leading-[1.2]">
           {t("about.p1Prefix")}
-          <span className="text-primary">{t("about.p1Highlight")}</span>
+          {t("about.p1Highlight")}
           {t("about.p1Suffix")}
         </p>
       </Reveal>
 
-      <Reveal>
-        <h3 className="mono mb-4 text-[13px] text-dim">{t("about.servicesTitle")}</h3>
-      </Reveal>
-      <ul className="mb-16 grid gap-3 sm:grid-cols-3">
-        {SERVICES.map((key, i) => (
-          <li key={key}>
-            <Reveal delay={i * 70} className="h-full">
-              <div className="group h-full rounded-lg border border-border p-4 transition-[border-color,transform] duration-200 ease-out-strong hover:-translate-y-0.5 hover:border-primary/50 sm:p-5">
-                <div className="mb-1.5 flex items-baseline gap-3 sm:mb-2 sm:flex-col sm:gap-3">
-                  <span className="mono text-xs text-dim">{String(i + 1).padStart(2, "0")}</span>
-                  <p className="text-lg font-semibold tracking-[-0.02em] text-primary sm:text-xl">
-                    {t(`about.services.${key}.title`)}
-                  </p>
-                </div>
-                <p className="text-sm leading-[1.65] text-body">{t(`about.services.${key}.desc`)}</p>
-              </div>
-            </Reveal>
-          </li>
-        ))}
-      </ul>
+      <Row label={t("about.servicesTitle")}>
+        <ul className="grid gap-8 sm:grid-cols-3 sm:gap-10">
+          {SERVICES.map((key) => (
+            <li key={key}>
+              <p className="mb-2 font-display text-2xl font-medium leading-tight tracking-[-0.01em]">
+                {t(`about.services.${key}.title`)}
+              </p>
+              <p className="text-base leading-[1.65] text-body">{t(`about.services.${key}.desc`)}</p>
+            </li>
+          ))}
+        </ul>
+      </Row>
 
-      <Reveal>
-        <h3 className="mono mb-4 text-[13px] text-dim">{t("about.personalTitle")}</h3>
-        <div className="mb-16 flex flex-col gap-3 text-base leading-[1.8] text-body">
+      <Row label={t("about.personalTitle")}>
+        <div className="flex max-w-2xl flex-col gap-3 text-base leading-[1.8] text-body">
           <p>
             {t("about.personal.agePre")}
-            <span className="text-foreground">{t("about.personal.ageHl")}</span>
+            <strong className="font-semibold text-foreground">{t("about.personal.ageHl")}</strong>
             {t("about.personal.agePost")}
           </p>
           <p>
             {t("about.personal.dogPre")}
-            <span className="text-foreground">{t("about.personal.dogHl")}</span>
+            <strong className="font-semibold text-foreground">{t("about.personal.dogHl")}</strong>
             <span className="whitespace-nowrap">
               {t("about.personal.dogPost")}
               <LuffyDog className="text-[1.6em]" />
@@ -66,75 +65,50 @@ export function AboutSection() {
           </p>
           <p>
             {t("about.personal.boxPre")}
-            <span className="text-poppy">{t("about.personal.boxHl")}</span>
+            <strong className="font-semibold text-foreground">{t("about.personal.boxHl")}</strong>
             {t("about.personal.boxPost")}
           </p>
         </div>
-      </Reveal>
+      </Row>
 
-      <Reveal>
-        <h3 className="mono mb-4 text-[13px] text-dim">{t("about.resumeTitle")}</h3>
-        <div className="mb-16">
-          <ResumeTabs />
-        </div>
-      </Reveal>
+      <Row label={t("about.resumeTitle")}>
+        <ResumeTabs />
+      </Row>
 
-      <Reveal>
-        <h3 className="mono mb-2 text-[13px] text-dim">{t("about.stackTitle")}</h3>
-      </Reveal>
-
-      <dl className="mb-14 flex flex-col">
-        {STACK.map((group, i) => (
-          <Reveal key={group.key} delay={i * 60}>
-            <div className="grid gap-2 border-b border-border py-4 sm:grid-cols-[190px_1fr] sm:gap-6">
-              <dt className="mono text-[13px] text-muted-foreground">
-                {t(`about.stack.${group.key}`)}
-              </dt>
-              <dd className="mono text-[13px] leading-[1.9] text-body">{group.items}</dd>
+      <Row label={t("about.stackTitle")}>
+        <dl className="flex flex-col gap-5">
+          {STACK.map((group) => (
+            <div key={group.key} className="grid gap-1 sm:grid-cols-[180px_1fr] sm:gap-6">
+              <dt className="mono text-[13px] text-dim">{t(`about.stack.${group.key}`)}</dt>
+              <dd className="mono text-[13px] leading-[1.9] text-foreground">{group.items}</dd>
             </div>
-          </Reveal>
-        ))}
-      </dl>
+          ))}
+        </dl>
+      </Row>
 
-      <Reveal>
-        <h3 className="mono mb-4 text-[13px] text-dim">{t("about.contactTitle")}</h3>
-        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
+      <Row label={t("about.contactTitle")}>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <a
             href={`mailto:${PROFILE.email}`}
-            className="link-line inline-block text-xl font-medium tracking-[-0.01em] text-foreground md:text-2xl"
+            className="link-line inline-flex min-h-11 items-center break-all font-display text-2xl font-medium tracking-[-0.01em] md:text-4xl"
           >
             {PROFILE.email}
           </a>
           <CopyButton text={PROFILE.email} />
         </div>
 
-        <div className="mt-6 flex flex-wrap gap-5">
-          <a
-            href={PROFILE.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mono text-[13px] text-muted-foreground transition-colors duration-250 hover:text-foreground"
-          >
+        <div className="mt-4 flex flex-wrap gap-x-6">
+          <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" className={EXTERNAL_LINK}>
             GitHub ↗
           </a>
-          <a
-            href={PROFILE.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mono text-[13px] text-muted-foreground transition-colors duration-250 hover:text-foreground"
-          >
+          <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" className={EXTERNAL_LINK}>
             LinkedIn ↗
           </a>
-          <a
-            href={PROFILE.resume}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mono text-[13px] text-muted-foreground transition-colors duration-250 hover:text-foreground"
-          >
+          <a href={PROFILE.resume} target="_blank" rel="noopener noreferrer" className={EXTERNAL_LINK}>
             {t("nav.resume")} ↗
           </a>
         </div>
-      </Reveal>
-    </div>
+      </Row>
+    </>
   );
 }

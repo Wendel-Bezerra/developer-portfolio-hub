@@ -6,6 +6,7 @@ import { Suspense, lazy } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Index from "./pages/Index";
 import { ScrollToHash } from "@/components/ScrollToHash";
+import { SmoothScroll } from "@/components/SmoothScroll";
 import { I18nProvider } from "@/i18n/I18nProvider";
 import { LANGS, ROUTES, type RouteKey } from "@/i18n/routes";
 import { SECTION_IDS } from "@/sections/anchors";
@@ -23,6 +24,7 @@ const App = () => (
         <div className="relative min-h-screen">
           <div className="relative z-10">
             <I18nProvider>
+              <SmoothScroll />
               <ScrollToHash />
               <Suspense fallback={null}>
                 <Routes>

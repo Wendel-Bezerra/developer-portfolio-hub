@@ -6,7 +6,6 @@ import { z } from "zod";
 import { CopyButton } from "@/components/CopyButton";
 import { MorphLabel } from "@/components/MorphLabel";
 import { Reveal } from "@/components/Reveal";
-import { PixelMe } from "@/components/SectionMascots";
 import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
@@ -110,7 +109,7 @@ export function ContactSection() {
           setCaptchaLoadError(true);
           setCaptchaToken("");
         },
-        theme: "dark",
+        theme: "light",
       });
     };
 
@@ -217,14 +216,9 @@ export function ContactSection() {
   }
 
   return (
-    <div className="max-w-2xl px-6 md:px-14">
+    <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,36rem)] lg:gap-16">
       <Reveal>
-        <h2 className="mb-6 font-display text-4xl font-semibold tracking-[-0.03em] md:text-[52px]">
-          {t("contactPage.title")}
-          <PixelMe />
-        </h2>
-
-        <p className="mb-10 text-base leading-[1.8] text-body">{t("contactPage.description")}</p>
+        <p className="font-display text-[1.75rem] leading-[1.3] tracking-[-0.01em] text-foreground md:text-[2.75rem] md:leading-[1.2]">{t("contactPage.description")}</p>
       </Reveal>
 
       <Reveal delay={80}>
@@ -250,7 +244,7 @@ export function ContactSection() {
                 name="name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="mono text-[13px] text-dim">{t("contactPage.name")}</FormLabel>
+                    <FormLabel className="mono text-[13px] uppercase tracking-[0.12em] text-dim">{t("contactPage.name")}</FormLabel>
                     <FormControl>
                       <Input placeholder={t("contactPage.placeholders.name")} autoComplete="name" {...field} />
                     </FormControl>
@@ -264,7 +258,7 @@ export function ContactSection() {
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="mono text-[13px] text-dim">{t("contactPage.email")}</FormLabel>
+                    <FormLabel className="mono text-[13px] uppercase tracking-[0.12em] text-dim">{t("contactPage.email")}</FormLabel>
                     <FormControl>
                       <Input
                         placeholder={t("contactPage.placeholders.email")}
@@ -284,7 +278,7 @@ export function ContactSection() {
               name="subject"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="mono text-[13px] text-dim">{t("contactPage.subject")}</FormLabel>
+                  <FormLabel className="mono text-[13px] uppercase tracking-[0.12em] text-dim">{t("contactPage.subject")}</FormLabel>
                   <FormControl>
                     <Input placeholder={t("contactPage.placeholders.subject")} {...field} />
                   </FormControl>
@@ -298,7 +292,7 @@ export function ContactSection() {
               name="message"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="mono text-[13px] text-dim">{t("contactPage.message")}</FormLabel>
+                  <FormLabel className="mono text-[13px] uppercase tracking-[0.12em] text-dim">{t("contactPage.message")}</FormLabel>
                   <FormControl>
                     <Textarea
                       placeholder={t("contactPage.placeholders.message")}
@@ -315,16 +309,16 @@ export function ContactSection() {
               <div className="flex flex-col gap-2">
                 <div ref={turnstileContainerRef} />
                 {captchaLoadError && (
-                  <p className="text-xs text-destructive">{t("contactPage.captchaInlineError")}</p>
+                  <p role="alert" className="text-sm font-semibold text-foreground">! {t("contactPage.captchaInlineError")}</p>
                 )}
               </div>
             )}
 
             <div className="flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
-              <span className="flex items-baseline gap-3">
+              <span className="flex items-center gap-3">
                 <a
                   href={`mailto:${PROFILE.email}`}
-                  className="mono text-[13px] text-muted-foreground transition-colors duration-250 hover:text-foreground"
+                  className="link-line mono inline-flex min-h-11 items-center text-[13px]"
                 >
                   {PROFILE.email}
                 </a>
@@ -334,6 +328,7 @@ export function ContactSection() {
               <Button
                 type="submit"
                 variant="hero"
+                size="lg"
                 disabled={isSubmitting}
                 className={cn(
                   "w-full sm:w-auto",

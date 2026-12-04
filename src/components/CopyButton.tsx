@@ -28,8 +28,8 @@ export function CopyButton({ text, className }: { text: string; className?: stri
       onClick={copy}
       aria-label={t("meta.copyAria")}
       className={cn(
-        "mono -m-3 rounded p-3 text-[11px] uppercase tracking-[0.12em] text-dim transition-[color,transform] duration-150 ease-out-strong hover:text-primary active:scale-[0.97]",
-        copied && "text-primary",
+        "mono -m-3 inline-flex min-h-11 items-center p-3 text-[11px] uppercase tracking-[0.12em] text-dim transition-[color,transform] duration-150 ease-out-strong hover:text-foreground active:scale-[0.97]",
+        copied && "font-semibold text-foreground",
         className,
       )}
     >

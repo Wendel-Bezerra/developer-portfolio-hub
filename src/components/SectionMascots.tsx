@@ -1,61 +1,12 @@
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-
-import { Fighter, type FighterHandle } from "@/components/Fighter";
-import { POSES } from "@/components/fighterGeometry";
-import { useInView } from "@/hooks/useInView";
-import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { cn } from "@/lib/utils";
 
-export function TitleFighter({ className }: { className?: string }) {
-  const [ref, inView] = useInView<HTMLSpanElement>();
-  const fighterRef = useRef<FighterHandle>(null);
-  const reduced = usePrefersReducedMotion();
-
-  const jab = () => {
-    const f = fighterRef.current;
-    if (!f || reduced || gsap.isTweening(f.upper)) return;
-    gsap
-      .timeline()
-      .to([f.upper, f.fore], {
-        rotation: (i) => (i === 0 ? POSES.jab.upper : POSES.jab.fore),
-        duration: 0.14,
-        ease: "expo.out",
-      })
-      .fromTo(f.trail, { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 0.55, duration: 0.08 }, 0)
-      .to(f.trail, { scaleX: 0.2, opacity: 0, duration: 0.14 }, 0.08)
-      .to([f.upper, f.fore], {
-        rotation: (i) => (i === 0 ? POSES.guard.upper : POSES.guard.fore),
-        duration: 0.35,
-        ease: "power2.inOut",
-      }, 0.22);
-  };
-
-  useEffect(() => {
-    if (!inView) return;
-    const id = window.setTimeout(jab, 350);
-    return () => window.clearTimeout(id);
-  }, [inView]);
-
-  return (
-    <span
-      ref={ref}
-      aria-hidden
-      onPointerEnter={(e) => e.pointerType === "mouse" && jab()}
-      className={cn("ml-[0.12em] inline-block w-[0.62em] align-[-0.12em]", className)}
-    >
-      <Fighter ref={fighterRef} className="w-full" />
-    </span>
-  );
-}
-
 export function LuffyDog({ className }: { className?: string }) {
-  const BLACK = "#2B2E33";
-  const RIM = "#4A4F57";
-  const TAN = "#C98A4B";
-  const TAN_DARK = "#A86F3A";
-  const CREAM = "#E6D3BC";
-  const INK = "#0B0B0C";
+  const BLACK = "#1A1A1A";
+  const RIM = "#555555";
+  const TAN = "#BDBDBD";
+  const TAN_DARK = "#6E6E6E";
+  const CREAM = "#E8E8E8";
+  const INK = "#000000";
 
   return (
     <span aria-hidden className={cn("ml-[0.12em] inline-block h-[1em] w-[1em] align-[-0.14em]", className)}>
@@ -79,79 +30,8 @@ export function LuffyDog({ className }: { className?: string }) {
         <circle cx={25.6} cy={27.9} r={0.9} fill="#FFFFFF" />
         <circle cx={40.6} cy={27.9} r={0.9} fill="#FFFFFF" />
         <ellipse cx={32} cy={40} rx={4.4} ry={3.2} fill={INK} />
-        <ellipse cx={30.8} cy={39} rx={1.2} ry={0.7} fill="#5A5F66" />
+        <ellipse cx={30.8} cy={39} rx={1.2} ry={0.7} fill="#666666" />
         <path d="M32 43 V45.5 M27 46 Q32 50 37 46" fill="none" stroke={TAN_DARK} strokeWidth={1.4} strokeLinecap="round" />
-      </svg>
-    </span>
-  );
-}
-
-const ME_PALETTE: Record<string, string> = {
-  H: "#1F1612",
-  h: "#3A281E",
-  S: "#D09A74",
-  s: "#B07B58",
-  d: "#8E5E42",
-  G: "#2E3338",
-  L: "#E1BFA2",
-  m: "#5A4030",
-  M: "#B0595A",
-  W: "#F7F4EE",
-  J: "#1D2747",
-  j: "#141B33",
-  C: "#2B3964",
-  B: "#0B1022",
-};
-
-const ME_ROWS = [
-  ".....HHHHHHH......",
-  "...HHHHHHHHHHH....",
-  "..HHHHHhhHHHHHH...",
-  "..HHHHHHHhhHHHHH..",
-  "..HHHhhHHHHHhhHH..",
-  "..HHHHHHHHHHHHHH..",
-  "..HHSSSSSSSSSHHH..",
-  "..HSSSSSSSSSSSSH..",
-  "..HSSSSSSSSSSSSH..",
-  "..sSHHHSSSSHHHSs..",
-  ".sGGGGGGGGGGGGGGs.",
-  ".sGLLLLGSSGLLLLGs.",
-  ".sGLLLLGSSGLLLLGs.",
-  "..GGGGGGSSGGGGGG..",
-  "..SSSSSSSSSSSSSS..",
-  "..SSSSSSdSSSSSSS..",
-  "..SSSSmmSSmmSSSS..",
-  "..sSSSMWWWWMSSSs..",
-  "...SSSSMMMMSSSS...",
-  "...sSSSSSSSSSSs...",
-  "....sSSSSSSSSs....",
-  ".....sSSSSSSs.....",
-  "....JJCssssCJJ....",
-  "..JJJJJCssCJJJJJ..",
-  ".JJJJjJJCCJJjJJJJ.",
-  "JJJJJjJJJBJJjJJJJJ",
-  "JJJJJjJJJJJJjJJJJJ",
-];
-
-const ME_EYES: [number, number][] = [
-  [5, 12],
-  [12, 12],
-];
-
-export function PixelMe({ className }: { className?: string }) {
-  return (
-    <span aria-hidden className={cn("ml-[0.14em] inline-block h-[1.05em] w-[0.7em] align-[-0.12em]", className)}>
-      <svg viewBox="0 0 20 27"className="h-full w-full overflow-visible" shapeRendering="crispEdges">
-        {ME_ROWS.flatMap((row, y) =>
-          Array.from(row).map((c, x) =>
-            c === "." ? null : <rect key={`${x}-${y}`} x={x} y={y} width={1} height={1} fill={ME_PALETTE[c]} />,
-          ),
-        )}
-        <g className="pixel-blink">
-          {ME_EYES.map(([x, y]) => (
-            <rect key={`${x}-${y}`} x={x} y={y} width={1} height={1} fill="#5A3A24" />
-          ))}
-        </g>
       </svg>
     </span>
   );

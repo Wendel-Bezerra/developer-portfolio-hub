@@ -5,8 +5,6 @@ export const translations = {
     meta: {
       role: "full stack developer",
       location: "BR · GMT-3",
-      punchHint: "role ou clique no lutador",
-      fighterLabel: "Lutador: dar um jab no nome e ir para a próxima seção",
       copy: "copiar",
       copied: "copiado ✓",
       copyAria: "Copiar e-mail",
@@ -19,6 +17,7 @@ export const translations = {
       back: "Voltar",
       home: "Ir para o início",
       langAria: "Idioma atual: Português. Clique para trocar.",
+      menuAria: "Navegação do site",
     },
     about: {
       title: "Sobre",
@@ -52,7 +51,7 @@ export const translations = {
         boxPre: "E o ",
         boxHl: "boxe mudou a minha vida",
         boxPost:
-          ": me ensinou disciplina, constância e a levantar depois de cada queda. É dele que vem o lutador que você viu lá em cima.",
+          ": me ensinou disciplina, constância e a levantar depois de cada queda.",
       },
       resumeTitle: "Currículo",
       tabs: {
@@ -169,14 +168,13 @@ export const translations = {
     },
     footer: {
       copyright: "© {year} wendel bezerra",
+      art: "Arte",
     },
   },
   en: {
     meta: {
       role: "full stack developer",
       location: "BR · GMT-3",
-      punchHint: "scroll or click the fighter",
-      fighterLabel: "Fighter: throw a jab at the name and go to the next section",
       copy: "copy",
       copied: "copied ✓",
       copyAria: "Copy email",
@@ -189,6 +187,7 @@ export const translations = {
       back: "Back",
       home: "Go to home",
       langAria: "Current language: English. Click to switch.",
+      menuAria: "Site navigation",
     },
     about: {
       title: "About",
@@ -222,7 +221,7 @@ export const translations = {
         boxPre: "And ",
         boxHl: "boxing changed my life",
         boxPost:
-          ": it taught me discipline, consistency and how to get back up after every fall. That’s where the fighter you saw up top comes from.",
+          ": it taught me discipline, consistency and how to get back up after every fall.",
       },
       resumeTitle: "Résumé",
       tabs: {
@@ -338,14 +337,13 @@ export const translations = {
     },
     footer: {
       copyright: "© {year} wendel bezerra",
+      art: "Artwork",
     },
   },
   es: {
     meta: {
       role: "full stack developer",
       location: "BR · GMT-3",
-      punchHint: "desplázate o haz clic en el boxeador",
-      fighterLabel: "Boxeador: lanzar un jab al nombre e ir a la siguiente sección",
       copy: "copiar",
       copied: "copiado ✓",
       copyAria: "Copiar correo",
@@ -358,6 +356,7 @@ export const translations = {
       back: "Volver",
       home: "Ir al inicio",
       langAria: "Idioma actual: Español. Haz clic para cambiar.",
+      menuAria: "Navegación del sitio",
     },
     about: {
       title: "Sobre mí",
@@ -391,7 +390,7 @@ export const translations = {
         boxPre: "Y el ",
         boxHl: "boxeo cambió mi vida",
         boxPost:
-          ": me enseñó disciplina, constancia y a levantarme después de cada caída. De ahí viene el boxeador que viste allá arriba.",
+          ": me enseñó disciplina, constancia y a levantarme después de cada caída.",
       },
       resumeTitle: "Currículum",
       tabs: {
@@ -508,6 +507,7 @@ export const translations = {
     },
     footer: {
       copyright: "© {year} wendel bezerra",
+      art: "Arte",
     },
   },
 } as const;

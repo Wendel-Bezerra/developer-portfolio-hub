@@ -19,7 +19,7 @@ export default {
     extend: {
       fontFamily: {
         sans: ["Space Grotesk Variable", "Space Grotesk", "system-ui", "sans-serif"],
-        display: ["Space Grotesk Variable", "Space Grotesk", "system-ui", "sans-serif"],
+        display: ["Athelas", "Crimson Pro Variable", "Crimson Pro", "Georgia", "serif"],
         mono: ["JetBrains Mono Variable", "JetBrains Mono", "monospace"],
       },
       colors: {
@@ -63,6 +63,7 @@ export default {
       transitionTimingFunction: {
         "out-strong": "var(--ease-out)",
         "in-out-strong": "var(--ease-in-out)",
+        drawer: "var(--ease-drawer)",
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -77,14 +78,6 @@ export default {
         "accordion-up": {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
-        },
-        blink: {
-          "0%, 49%": { opacity: "1" },
-          "50%, 100%": { opacity: "0" },
-        },
-        "fade-up": {
-          "0%": { opacity: "0", transform: "translateY(14px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
         },
         "fade-in": {
           "0%": { opacity: "0" },
@@ -101,20 +94,28 @@ export default {
           "60%": { transform: "translateX(-3px)" },
           "80%": { transform: "translateX(2px)" },
         },
-        "marker-pulse": {
-          "0%, 100%": { transform: "scale(1)" },
-          "40%": { transform: "scale(1.6)" },
+        rise: {
+          "0%": { transform: "translateY(105%)" },
+          "100%": { transform: "translateY(0)" },
+        },
+        "hero-art-in": {
+          "0%": { opacity: "0", transform: "scale(1.04)" },
+          "100%": { opacity: "1", transform: "scale(1)" },
+        },
+        "panel-in": {
+          "0%": { clipPath: "inset(100% 0 0 0)" },
+          "100%": { clipPath: "inset(0 0 0 0)" },
         },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
-        blink: "blink 1.2s step-end infinite",
-        "fade-up": "fade-up 0.5s ease-out forwards",
-        "fade-in": "fade-in 0.4s ease-out forwards",
+        "fade-in": "fade-in 0.3s ease-out both",
         "label-in": "label-in 0.2s var(--ease-out) both",
         dodge: "dodge 0.3s ease-in-out",
-        "marker-pulse": "marker-pulse 0.25s var(--ease-out)",
+        rise: "rise 0.7s var(--ease-out) both",
+        "hero-art-in": "hero-art-in 0.9s var(--ease-out) both",
+        "panel-in": "panel-in 0.6s var(--ease-out) both",
       },
     },
   },

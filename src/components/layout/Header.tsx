@@ -1,45 +1,95 @@
+import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
 import { LogoMark } from "@/components/LogoMark";
 import { PROFILE } from "@/data/profile";
+import { useActiveSection } from "@/hooks/useActiveSection";
 import { useI18n } from "@/i18n/I18nProvider";
 import { nextLang, pathFor, routeKeyFor } from "@/i18n/routes";
+import { SECTION_IDS, SECTION_ORDER } from "@/sections/anchors";
+import { cn } from "@/lib/utils";
+
+const SECTION_ELEMENT_IDS = SECTION_ORDER.map((key) => SECTION_IDS[key]);
+const HEADER_MID_PX = 32;
+
+const NAV_ITEM =
+  "mono grid min-h-11 min-w-11 place-items-center whitespace-nowrap px-1.5 text-[11px] uppercase tracking-[0.06em] decoration-2 sm:tracking-[0.12em] underline-offset-[6px] hover:underline sm:px-3 sm:text-xs";
+
+function useOverInk() {
+  const [overInk, setOverInk] = useState(() => typeof document !== "undefined" && !!document.getElementById("home"));
+
+  useEffect(() => {
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      const hero = document.getElementById("home");
+      const firstPage = document.querySelector<HTMLElement>("[data-page-anchor]");
+      setOverInk(!!hero && (!firstPage || firstPage.getBoundingClientRect().top > HEADER_MID_PX));
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  return overInk;
+}
 
 export function Header() {
   const location = useLocation();
   const navigate = useNavigate();
   const { lang, t } = useI18n();
-
-  const langLabel = lang.toUpperCase();
+  const overInk = useOverInk();
+  const activeId = useActiveSection(SECTION_ELEMENT_IDS);
 
   const handleLanguageToggle = () => {
-    const target = nextLang(lang);
     const key = routeKeyFor(location.pathname) ?? "home";
-    navigate(`${pathFor(target, key)}${location.search}`);
+    navigate(`${pathFor(nextLang(lang), key)}${location.search}`);
   };
 
   return (
-    <header className="flex items-center justify-between px-6 pb-8 pt-[max(2rem,env(safe-area-inset-top))] md:px-14 md:py-10">
-      <Link
-        to={pathFor(lang, "home")}
-        aria-label={t("nav.home")}
-        className="flex items-center gap-3 text-muted-foreground transition-colors duration-250 hover:text-primary"
-      >
-        <LogoMark className="h-[26px] w-[26px] text-primary md:h-[30px] md:w-[30px]" />
-        <span className="mono text-xs md:text-[13px]">{PROFILE.handle}</span>
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 flex h-[var(--header-h)] items-center justify-between border-b px-6 pt-[env(safe-area-inset-top)] transition-[background-color,border-color,color] duration-200 md:px-14",
+        overInk
+          ? "on-ink border-transparent bg-transparent text-white"
+          : "border-foreground bg-background text-foreground",
+      )}
+    >
+      <Link to={pathFor(lang, "home")} aria-label={t("nav.home")} className="flex min-h-11 min-w-11 items-center gap-3">
+        <LogoMark className="h-[26px] w-[26px] md:h-[30px] md:w-[30px]" />
+        <span className="mono hidden text-xs sm:inline md:text-[13px]">{PROFILE.handle}</span>
       </Link>
 
-      <div className="flex items-center gap-5">
-        <span className="mono hidden text-[13px] text-dim sm:inline">{t("meta.role")}</span>
+      <nav aria-label={t("nav.menuAria")} className="-mr-2 flex items-center sm:-mr-3">
+        {SECTION_ORDER.map((key) => (
+          <Link
+            key={key}
+            to={`${pathFor(lang, "home")}#${SECTION_IDS[key]}`}
+            aria-current={SECTION_IDS[key] === activeId ? "true" : undefined}
+            className={cn(NAV_ITEM, SECTION_IDS[key] === activeId && "underline")}
+          >
+            {t(`nav.${key}`)}
+          </Link>
+        ))}
         <button
           type="button"
           onClick={handleLanguageToggle}
           aria-label={t("nav.langAria")}
-          className="mono border-b border-border pb-0.5 text-xs text-muted-foreground transition-colors duration-250 hover:border-primary hover:text-primary md:text-[13px]"
+          className={cn(NAV_ITEM, "ml-1 transition-transform duration-150 ease-out-strong active:scale-[0.97] sm:ml-4")}
         >
-          {langLabel}
+          {lang}
         </button>
-      </div>
+      </nav>
     </header>
   );
 }

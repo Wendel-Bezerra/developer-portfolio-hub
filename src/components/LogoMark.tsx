@@ -16,7 +16,7 @@ export function LogoMark({ className }: { className?: string }) {
         strokeLinecap="butt"
         strokeLinejoin="miter"
       />
-      <rect x={368} y={306} width={56} height={30} rx={6} fill="hsl(var(--poppy))" />
+      <rect x={368} y={306} width={56} height={30} rx={6} fill="currentColor" />
     </svg>
   );
 }
