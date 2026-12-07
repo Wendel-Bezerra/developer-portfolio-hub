@@ -7,7 +7,7 @@ import { LuffyDog } from "@/components/SectionMascots";
 import { PROFILE, STACK } from "@/data/profile";
 import { useI18n } from "@/i18n/I18nProvider";
 
-const SERVICES = ["sites", "chatbots", "rag"] as const;
+const SERVICES = ["sites", "chatbots", "rag", "automation", "motion", "branding"] as const;
 
 const EXTERNAL_LINK = "link-line mono inline-flex min-h-11 items-center text-[13px]";
 
@@ -36,7 +36,7 @@ export function AboutSection() {
       </Reveal>
 
       <Row label={t("about.servicesTitle")}>
-        <ul className="grid gap-8 sm:grid-cols-3 sm:gap-10">
+        <ul className="grid gap-8 sm:grid-cols-2 sm:gap-10 lg:grid-cols-3">
           {SERVICES.map((key) => (
             <li key={key}>
               <p className="mb-2 font-display text-2xl font-medium leading-tight tracking-[-0.01em]">

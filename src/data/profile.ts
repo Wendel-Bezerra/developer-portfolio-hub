@@ -22,8 +22,10 @@ export const EXPERIENCE = [
 ] as const;
 
 export const STACK = [
-  { key: "backend", items: "Java · Spring Boot · Node.js · Express · Python · GraphQL" },
+  { key: "ai", items: "RAG · LLMs locais · Chatbots · Automação CAD (AutoCAD, E3D, ZWCAD)" },
+  { key: "backend", items: "Python · C# / .NET · ASP.NET Core · Node.js · Java · Spring Boot" },
   { key: "frontend", items: "React · TypeScript · Next.js · TailwindCSS · HTML5 · CSS3 · JavaScript" },
+  { key: "design", items: "UI/UX · Motion · Branding · Identidade visual" },
   { key: "database", items: "PostgreSQL · MongoDB · MySQL · Prisma · TypeORM" },
   { key: "devops", items: "Git · Docker · AWS · CI/CD · Jest · Postman" },
 ] as const;

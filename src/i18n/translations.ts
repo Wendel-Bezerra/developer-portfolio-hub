@@ -3,7 +3,7 @@ export type Lang = "pt" | "en" | "es";
 export const translations = {
   pt: {
     meta: {
-      role: "full stack developer",
+      role: "forward deployed engineer",
       location: "BR · GMT-3",
       copy: "copiar",
       copied: "copiado ✓",
@@ -21,10 +21,10 @@ export const translations = {
     },
     about: {
       title: "Sobre",
-      p1Prefix: "Sou desenvolvedor Full Stack e engenheiro de automação, apaixonado por criar ",
-      p1Highlight: "soluções digitais que resolvem problemas reais",
+      p1Prefix: "Sou Forward Deployed Engineer: trabalho junto de quem vai usar o sistema, entendo o processo real e entrego ",
+      p1Highlight: "IA e automação funcionando em produção",
       p1Suffix:
-        ". Gosto de entender o problema de ponta a ponta, do banco de dados à interface, sempre com foco em arquitetura de software e código limpo.",
+        ". Do levantamento com o usuário ao deploy, o ciclo inteiro é meu. E também desenho: interfaces, animações e marcas.",
       servicesTitle: "O que eu faço",
       services: {
         sites: {
@@ -38,6 +38,18 @@ export const translations = {
         rag: {
           title: "RAG aplicado",
           desc: "IA que responde com base nos documentos e dados da sua empresa, com respostas confiáveis e fontes citadas.",
+        },
+        automation: {
+          title: "Automação de engenharia",
+          desc: "Rotinas em C# para AutoCAD, E3D e ZWCAD e apps que trocam horas de planilha por minutos, validados com quem usa.",
+        },
+        motion: {
+          title: "Animações",
+          desc: "Motion para interfaces e marcas: transições, microinterações e aberturas que dão ritmo sem atrapalhar a leitura.",
+        },
+        branding: {
+          title: "Redesign de marca e branding",
+          desc: "Identidade visual de ponta a ponta: logo, tipografia, cor e guia de marca, para reposicionar o que já existe.",
         },
       },
       personalTitle: "Fora do código",
@@ -62,9 +74,9 @@ export const translations = {
       promoted: "promovido",
       fullResume: "Currículo completo",
       jobs: {
-        gpEngineer: "Engenheiro II · Automação de Projetos",
-        gpIntern: "Estagiário de Desenvolvimento",
-        facilize: "Desenvolvedor Full Stack · Freelancer",
+        gpEngineer: "Forward Deployed Engineer · IA e Automação",
+        gpIntern: "Engenheiro de Software",
+        facilize: "Desenvolvedor Full Stack",
       },
       education: {
         degree: "Engenharia de Software",
@@ -76,8 +88,10 @@ export const translations = {
       stackTitle: "Stack",
       contactTitle: "Contato",
       stack: {
+        ai: "ia & automação",
         backend: "back-end",
         frontend: "front-end",
+        design: "design & motion",
         database: "banco de dados",
         devops: "devops & ferramentas",
       },
@@ -89,8 +103,15 @@ export const translations = {
         site: "Site",
         code: "Código",
         oss: "Contribuição",
+        redesign: "Redesign",
       },
+      shots: { light: "Tema claro", dark: "Tema escuro" },
       items: {
+        pgi: {
+          title: "Portal de Gestão Integrada",
+          description:
+            "Redesign do portal interno da GP Consultoria e Engenharia, a porta de entrada para os sistemas da empresa. A tela inicial passou a receber cada pessoa pelo nome, com os favoritos no topo e os módulos liberados logo abaixo, em tema claro e escuro.",
+        },
         botCrossing: {
           title: "Bot Crossing",
           description:
@@ -173,7 +194,7 @@ export const translations = {
   },
   en: {
     meta: {
-      role: "full stack developer",
+      role: "forward deployed engineer",
       location: "BR · GMT-3",
       copy: "copy",
       copied: "copied ✓",
@@ -191,10 +212,10 @@ export const translations = {
     },
     about: {
       title: "About",
-      p1Prefix: "I’m a Full Stack developer and automation engineer, passionate about building ",
-      p1Highlight: "digital solutions that solve real problems",
+      p1Prefix: "I’m a Forward Deployed Engineer: I work next to the people who will use the system, learn the real process and ship ",
+      p1Highlight: "AI and automation running in production",
       p1Suffix:
-        ". I like understanding a problem end to end, from the database to the interface, always focused on software architecture and clean code.",
+        ". From discovery with the user to deploy, the whole cycle is mine. I design too: interfaces, animation and brands.",
       servicesTitle: "What I do",
       services: {
         sites: {
@@ -208,6 +229,18 @@ export const translations = {
         rag: {
           title: "Applied RAG",
           desc: "AI that answers from your company’s own documents and data, with reliable answers and cited sources.",
+        },
+        automation: {
+          title: "Engineering automation",
+          desc: "C# routines for AutoCAD, E3D and ZWCAD, and apps that turn hours of spreadsheet work into minutes, validated with the people who use them.",
+        },
+        motion: {
+          title: "Animation",
+          desc: "Motion for interfaces and brands: transitions, microinteractions and openers that add rhythm without getting in the way.",
+        },
+        branding: {
+          title: "Brand redesign and branding",
+          desc: "Visual identity end to end: logo, type, colour and brand guide, to reposition what already exists.",
         },
       },
       personalTitle: "Outside the code",
@@ -232,9 +265,9 @@ export const translations = {
       promoted: "promoted",
       fullResume: "Full résumé",
       jobs: {
-        gpEngineer: "Engineer II · Project Automation",
-        gpIntern: "Development Intern",
-        facilize: "Full Stack Developer · Freelance",
+        gpEngineer: "Forward Deployed Engineer · AI and Automation",
+        gpIntern: "Software Engineer",
+        facilize: "Full Stack Developer",
       },
       education: {
         degree: "Software Engineering",
@@ -246,8 +279,10 @@ export const translations = {
       stackTitle: "Stack",
       contactTitle: "Contact",
       stack: {
+        ai: "ai & automation",
         backend: "back-end",
         frontend: "front-end",
+        design: "design & motion",
         database: "database",
         devops: "devops & tools",
       },
@@ -259,8 +294,15 @@ export const translations = {
         site: "Site",
         code: "Code",
         oss: "Contribution",
+        redesign: "Redesign",
       },
+      shots: { light: "Light theme", dark: "Dark theme" },
       items: {
+        pgi: {
+          title: "Portal de Gestão Integrada",
+          description:
+            "Redesign of the internal portal at GP Consultoria e Engenharia, the front door to the company’s systems. The home screen now greets each person by name, with favourites on top and their modules right below, in light and dark themes.",
+        },
         botCrossing: {
           title: "Bot Crossing",
           description:
@@ -342,7 +384,7 @@ export const translations = {
   },
   es: {
     meta: {
-      role: "full stack developer",
+      role: "forward deployed engineer",
       location: "BR · GMT-3",
       copy: "copiar",
       copied: "copiado ✓",
@@ -360,10 +402,10 @@ export const translations = {
     },
     about: {
       title: "Sobre mí",
-      p1Prefix: "Soy desarrollador Full Stack e ingeniero de automatización, apasionado por crear ",
-      p1Highlight: "soluciones digitales que resuelven problemas reales",
+      p1Prefix: "Soy Forward Deployed Engineer: trabajo junto a quien va a usar el sistema, entiendo el proceso real y entrego ",
+      p1Highlight: "IA y automatización funcionando en producción",
       p1Suffix:
-        ". Me gusta entender el problema de punta a punta, de la base de datos a la interfaz, siempre con foco en arquitectura de software y código limpio.",
+        ". Del levantamiento con el usuario al deploy, el ciclo entero es mío. Y también diseño: interfaces, animaciones y marcas.",
       servicesTitle: "Lo que hago",
       services: {
         sites: {
@@ -377,6 +419,18 @@ export const translations = {
         rag: {
           title: "RAG aplicado",
           desc: "IA que responde con base en los documentos y datos de tu empresa, con respuestas confiables y fuentes citadas.",
+        },
+        automation: {
+          title: "Automatización de ingeniería",
+          desc: "Rutinas en C# para AutoCAD, E3D y ZWCAD y apps que cambian horas de planilla por minutos, validadas con quien las usa.",
+        },
+        motion: {
+          title: "Animaciones",
+          desc: "Motion para interfaces y marcas: transiciones, microinteracciones y aperturas que dan ritmo sin estorbar la lectura.",
+        },
+        branding: {
+          title: "Rediseño de marca y branding",
+          desc: "Identidad visual de punta a punta: logo, tipografía, color y guía de marca, para reposicionar lo que ya existe.",
         },
       },
       personalTitle: "Fuera del código",
@@ -401,9 +455,9 @@ export const translations = {
       promoted: "ascendido",
       fullResume: "Currículum completo",
       jobs: {
-        gpEngineer: "Ingeniero II · Automatización de Proyectos",
-        gpIntern: "Pasante de Desarrollo",
-        facilize: "Desarrollador Full Stack · Freelance",
+        gpEngineer: "Forward Deployed Engineer · IA y Automatización",
+        gpIntern: "Ingeniero de Software",
+        facilize: "Desarrollador Full Stack",
       },
       education: {
         degree: "Ingeniería de Software",
@@ -415,8 +469,10 @@ export const translations = {
       stackTitle: "Stack",
       contactTitle: "Contacto",
       stack: {
+        ai: "ia & automatización",
         backend: "back-end",
         frontend: "front-end",
+        design: "diseño & motion",
         database: "base de datos",
         devops: "devops & herramientas",
       },
@@ -428,8 +484,15 @@ export const translations = {
         site: "Sitio",
         code: "Código",
         oss: "Contribución",
+        redesign: "Rediseño",
       },
+      shots: { light: "Tema claro", dark: "Tema oscuro" },
       items: {
+        pgi: {
+          title: "Portal de Gestão Integrada",
+          description:
+            "Rediseño del portal interno de GP Consultoria e Engenharia, la puerta de entrada a los sistemas de la empresa. La pantalla inicial ahora recibe a cada persona por su nombre, con los favoritos arriba y sus módulos justo debajo, en tema claro y oscuro.",
+        },
         botCrossing: {
           title: "Bot Crossing",
           description:

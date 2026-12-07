@@ -1,14 +1,30 @@
-export type ProjectKind = "site" | "code" | "oss";
+import pgiDark from "@/assets/projects/pgi-dark.webp";
+import pgiLight from "@/assets/projects/pgi-light.webp";
+
+export type ProjectKind = "site" | "code" | "oss" | "redesign";
+
+export type ProjectShot = { key: "light" | "dark"; src: string; width: number; height: number };
 
 export type Project = {
-  key: "botCrossing" | "imperio" | "despesas" | "facilize" | "ajb" | "travelTracker" | "betTracker";
+  key: "pgi" | "botCrossing" | "imperio" | "despesas" | "facilize" | "ajb" | "travelTracker" | "betTracker";
   year: string;
   tech: string;
   kind: ProjectKind;
-  url: string;
+  url?: string;
+  shots?: ProjectShot[];
 };
 
 export const PROJECTS: Project[] = [
+  {
+    key: "pgi",
+    year: "2026",
+    tech: "UI/UX · Design de interface · Tema claro e escuro",
+    kind: "redesign",
+    shots: [
+      { key: "light", src: pgiLight, width: 1903, height: 1076 },
+      { key: "dark", src: pgiDark, width: 1887, height: 1075 },
+    ],
+  },
   {
     key: "botCrossing",
     year: "2026",

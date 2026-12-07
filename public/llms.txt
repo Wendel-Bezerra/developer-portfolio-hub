@@ -1,20 +1,24 @@
-# Wendel Campos Bezerra — Desenvolvedor Full Stack
+# Wendel Campos Bezerra — Forward Deployed Engineer
 
-> Portfólio de Wendel Campos Bezerra, desenvolvedor Full Stack brasileiro
-> especializado em Java, Node.js, React e Python. Site disponível em
+> Portfólio de Wendel Campos Bezerra, Forward Deployed Engineer brasileiro:
+> IA aplicada, RAG e automação de engenharia, além de sites, animações e
+> redesign de marca. Site disponível em
 > português (/), inglês (/en) e espanhol (/es).
 
 ## Sobre
 
 - Nome: Wendel Campos Bezerra
-- Função: Desenvolvedor Full Stack
-- Backend: Java, Spring Boot, Node.js, Express, Python, GraphQL
+- Função: Forward Deployed Engineer na GP Consultoria e Engenharia
+- Serviços: sites, chatbots, RAG aplicado, automação de engenharia, animações, redesign de marca e branding
+- IA e automação: RAG, LLMs locais, chatbots, automação CAD (AutoCAD, E3D, ZWCAD)
+- Backend: Python, C#/.NET, ASP.NET Core, Node.js, Java, Spring Boot
 - Frontend: React, TypeScript, Next.js, TailwindCSS, HTML5, CSS3, JavaScript
 - Banco de dados: PostgreSQL, MongoDB, MySQL, Prisma, TypeORM
 - DevOps e ferramentas: Git, Docker, AWS, CI/CD, Jest, Postman
 
 ## Projetos
 
+- Portal de Gestão Integrada (2026): redesign do portal interno da GP Consultoria e Engenharia, em tema claro e escuro
 - [Despesas (2026)](https://despesas-alpha-seven.vercel.app/): controle de despesas — React, TypeScript, Vite, Tailwind
 - [Facilize (2025)](https://www.facilize.com.br/): plataforma full stack — React, Node.js
 - [AJB Advocacia (2024)](https://www.ajbadvocacia.com.br/): site institucional — React, Node.js
