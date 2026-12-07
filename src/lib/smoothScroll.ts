@@ -23,3 +23,9 @@ export function scrollByInstant(delta: number) {
   }
   window.scrollBy({ top: delta, behavior: "auto" });
 }
+
+export function lockScroll(locked: boolean) {
+  if (locked) instance?.stop();
+  else instance?.start();
+  document.documentElement.style.overflow = locked && !instance ? "hidden" : "";
+}

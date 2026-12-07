@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 
+import { HeroPetals } from "@/components/HeroPetals";
 import { MANGA_ART } from "@/data/mangaPanels";
 
 const art = MANGA_ART.hero;
@@ -51,7 +52,7 @@ export function MangaHero({
         </p>
       </div>
 
-      <div aria-hidden className="absolute inset-0 -z-20 lg:static lg:z-0 lg:h-[100svh] lg:min-h-[560px] lg:aspect-[704/1252]">
+      <div aria-hidden className="hero-drift absolute inset-0 -z-20 lg:static lg:z-0 lg:h-[100svh] lg:min-h-[560px] lg:aspect-[704/1252]">
         <img
           src={art.src}
           width={art.width}
@@ -63,6 +64,7 @@ export function MangaHero({
           className="hero-art h-full w-full animate-hero-art-in object-cover motion-reduce:animate-fade-in"
         />
       </div>
+      <HeroPetals />
       <div
         aria-hidden
         className="absolute inset-x-0 top-0 -z-10 h-[55%] bg-gradient-to-b from-black via-black/70 to-transparent lg:hidden"
