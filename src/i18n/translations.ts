@@ -195,6 +195,15 @@ export const translations = {
     footer: {
       copyright: "© {year} wendel bezerra",
       art: "Arte",
+      privacy: "Privacidade",
+      cookies: "Cookies",
+    },
+    consent: {
+      label: "Aviso de privacidade",
+      text: "Posso usar o Microsoft Clarity para ver como o site é usado e melhorá-lo? Ele grava cliques, rolagem e a sessão.",
+      more: "Saiba mais",
+      accept: "Aceitar",
+      decline: "Recusar",
     },
   },
   en: {
@@ -390,6 +399,15 @@ export const translations = {
     footer: {
       copyright: "© {year} wendel bezerra",
       art: "Artwork",
+      privacy: "Privacy",
+      cookies: "Cookies",
+    },
+    consent: {
+      label: "Privacy notice",
+      text: "May I use Microsoft Clarity to see how the site is used and improve it? It records clicks, scrolling and the session.",
+      more: "Learn more",
+      accept: "Accept",
+      decline: "Decline",
     },
   },
   es: {
@@ -586,6 +604,15 @@ export const translations = {
     footer: {
       copyright: "© {year} wendel bezerra",
       art: "Arte",
+      privacy: "Privacidad",
+      cookies: "Cookies",
+    },
+    consent: {
+      label: "Aviso de privacidad",
+      text: "¿Puedo usar Microsoft Clarity para ver cómo se usa el sitio y mejorarlo? Graba clics, desplazamiento y la sesión.",
+      more: "Saber más",
+      accept: "Aceptar",
+      decline: "Rechazar",
     },
   },
 } as const;

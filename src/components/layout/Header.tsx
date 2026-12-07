@@ -6,7 +6,7 @@ import { NavMenu } from "@/components/layout/NavMenu";
 import { PROFILE } from "@/data/profile";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { useI18n } from "@/i18n/I18nProvider";
-import { nextLang, pathFor, routeKeyFor } from "@/i18n/routes";
+import { nextLang, pathFor, switchPath } from "@/i18n/routes";
 import { lockScroll } from "@/lib/smoothScroll";
 import { SECTION_IDS, SECTION_ORDER } from "@/sections/anchors";
 import { cn } from "@/lib/utils";
@@ -87,8 +87,7 @@ export function Header() {
   const ink = overInk || open;
 
   const handleLanguageToggle = () => {
-    const key = routeKeyFor(location.pathname) ?? "home";
-    navigate(`${pathFor(nextLang(lang), key)}${location.search}`);
+    navigate(`${switchPath(location.pathname, nextLang(lang))}${location.search}`);
   };
 
   return (

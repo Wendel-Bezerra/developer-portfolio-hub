@@ -5,7 +5,8 @@ import { RollText } from "@/components/RollText";
 import { MANGA_CREDITS } from "@/data/mangaPanels";
 import { PROFILE } from "@/data/profile";
 import { useI18n } from "@/i18n/I18nProvider";
-import { pathFor } from "@/i18n/routes";
+import { pathFor, privacyPathFor } from "@/i18n/routes";
+import { openConsent } from "@/lib/consent";
 import { scrollByInstant } from "@/lib/smoothScroll";
 import { SECTION_IDS, SECTION_ORDER } from "@/sections/anchors";
 import { cn } from "@/lib/utils";
@@ -112,7 +113,15 @@ export function Footer() {
       </div>
 
       <div className="mono flex flex-col gap-2 px-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-6 text-[11px] leading-[1.7] text-white/60 md:flex-row md:items-end md:justify-between md:px-14">
-        <span>{t("footer.copyright", { year })}</span>
+        <span className="flex flex-wrap items-center gap-x-5">
+          <span>{t("footer.copyright", { year })}</span>
+          <Link to={privacyPathFor(lang)} className="inline-flex min-h-11 items-center underline-offset-4 hover:text-white hover:underline md:min-h-0">
+            {t("footer.privacy")}
+          </Link>
+          <button type="button" onClick={openConsent} className="inline-flex min-h-11 items-center underline-offset-4 hover:text-white hover:underline md:min-h-0">
+            {t("footer.cookies")}
+          </button>
+        </span>
         <span className="md:max-w-[60%] md:text-right">
           {t("footer.art")}: {MANGA_CREDITS.join(" · ")}
         </span>

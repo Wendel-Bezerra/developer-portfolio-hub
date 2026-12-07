@@ -4,7 +4,7 @@ import { Link, useLocation } from "react-router-dom";
 import { MANGA_ART } from "@/data/mangaPanels";
 import { PROFILE } from "@/data/profile";
 import { useI18n } from "@/i18n/I18nProvider";
-import { LANGS, pathFor, routeKeyFor } from "@/i18n/routes";
+import { LANGS, pathFor, switchPath } from "@/i18n/routes";
 import type { Lang } from "@/i18n/translations";
 import { SECTION_IDS, SECTION_ORDER, type SectionKey } from "@/sections/anchors";
 import { cn } from "@/lib/utils";
@@ -30,7 +30,6 @@ export function NavMenu({
   const location = useLocation();
   const [hovered, setHovered] = useState<SectionKey | null>(null);
 
-  const routeKey = routeKeyFor(location.pathname) ?? "home";
   const activeKey = SECTION_ORDER.find((key) => SECTION_IDS[key] === activeId) ?? null;
   const shown = hovered ?? activeKey;
 
@@ -100,7 +99,7 @@ export function NavMenu({
               {LANGS.map((code) => (
                 <li key={code}>
                   <Link
-                    to={`${pathFor(code, routeKey)}${location.search}`}
+                    to={`${switchPath(location.pathname, code)}${location.search}`}
                     onClick={onClose}
                     lang={code}
                     aria-current={code === lang ? "true" : undefined}

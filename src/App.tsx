@@ -8,10 +8,12 @@ import Index from "./pages/Index";
 import { ScrollToHash } from "@/components/ScrollToHash";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { I18nProvider } from "@/i18n/I18nProvider";
-import { LANGS, ROUTES, type RouteKey } from "@/i18n/routes";
+import { ConsentBanner } from "@/components/ConsentBanner";
+import { LANGS, PRIVACY_ROUTES, ROUTES, type RouteKey } from "@/i18n/routes";
 import { SECTION_IDS } from "@/sections/anchors";
 
 const NotFound = lazy(() => import("./pages/NotFound"));
+const Privacy = lazy(() => import("./pages/Privacy"));
 
 const queryClient = new QueryClient();
 
@@ -43,9 +45,13 @@ const App = () => (
                       ),
                     ),
                   )}
+                  {LANGS.map((lang) => (
+                    <Route key={PRIVACY_ROUTES[lang]} path={PRIVACY_ROUTES[lang]} element={<Privacy />} />
+                  ))}
                   <Route path="*" element={<NotFound />} />
                 </Routes>
               </Suspense>
+              <ConsentBanner />
             </I18nProvider>
           </div>
         </div>
